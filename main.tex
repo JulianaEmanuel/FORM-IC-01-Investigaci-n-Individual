@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\addbibresource{referencias.bib}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\Large [Universidad]\par}
+  [Facultad] \par
+  [Carrera] \par
+  \vfill
+  {\Large Aplicaciones Distribuidas (ISR-701)\par}
+  {\large FORM-IC-01 — Investigación individual\par}
+  \medskip
+  {\LARGE Arquitectura orientada a eventos en Grab con Kafka\par}
+  \vfill
+  [Nombre completo]\par
+  [Paralelo]\par
+  [Fecha]\par
+\end{titlepage}
+
+\section*{Descripción del caso}
+% Identifica el sistema de Grab, su función y su escala de producción.
+% Cita las cifras de la fuente oficial con \cite{grab-migracion}.
+[Redacta aquí la descripción del caso.]
+
+\section*{Motivación y arquitectura anterior}
+% Explica qué hacía el servicio anterior y por qué Grab lo sustituyó.
+% Distingue lo que la fuente explica sobre la migración de lo que dice
+% sobre la adopción inicial de EDA. El servicio anterior ya usaba Kafka.
+[Redacta aquí la motivación y el contexto del sistema anterior.]
+
+\section*{Beneficios obtenidos}
+% Distingue las cifras de escala de los resultados de la migración.
+[Redacta aquí los resultados respaldados por la fuente.]
+
+\section*{Desafíos y soluciones}
+% Explica con tus palabras cómo Grab gestionó la pérdida y duplicación
+% de eventos durante la transición y cómo comprobó el resultado.
+[Redacta aquí el desafío y la solución.]
+
+\section*{Aplicación al PFC}
+% Indica qué adoptarías y qué descartarías. Justifica ambas decisiones
+% con las necesidades y la escala reales de tu proyecto.
+[Redacta aquí tu aplicación al proyecto.]
+
+\clearpage
+\section*{Evidencias de autoría}
+
+\subsection*{Captura anotada de la fuente principal}
+\IfFileExists{evidencias/fuente-grab.png}{%
+  \begin{center}
+    \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{evidencias/fuente-grab.png}
+  \end{center}
+}{[Inserta tu captura con los fragmentos anotados o subrayados.]}
+
+\subsection*{Ejemplo de primera mano}
+% Describe un sistema que conozcas y qué comportamiento observaste.
+[Escribe aquí tu ejemplo personal.]
+
+\subsection*{Declaración de uso de inteligencia artificial}
+% Registra herramienta, versión, finalidad y cómo verificaste la ayuda
+% recibida, incluida la búsqueda del caso y la preparación de la estructura.
+[Completa tu declaración de uso de IA.]
+
+\clearpage
+% Elimina \nocite una vez que cites la fuente en el análisis.
+\nocite{grab-migracion}
+\printbibliography[title={Referencias}]
+
+\end{document}
