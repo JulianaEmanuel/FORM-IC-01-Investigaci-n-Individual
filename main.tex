@@ -28,26 +28,43 @@
 \section*{Descripción del caso}
 % Identifica el sistema de Grab, su función y su escala de producción.
 % Cita las cifras de la fuente oficial con \cite{grab-migracion}.
-[Redacta aquí la descripción del caso.]
+% Revisa la introducción del blog: 16 flujos de origen de Kafka y 20 000
+% lecturas por segundo en promedio. ¿En qué consistía la salida?
+% Para contextualizar el procesamiento continuo, revisa la sección 2.1 de
+% \cite{fragkoulis-stream-processing}.
+El servicio de Grab recibía datos de Kafka y escribía los resultados en flujos de salida y en varias tablas de DynamoDB. Manejaba 16 flujos de origen con un promedio de 20\,000 lecturas por segundo \cite{grab-migracion}.
 
 \section*{Motivación y arquitectura anterior}
 % Explica qué hacía el servicio anterior y por qué Grab lo sustituyó.
 % Distingue lo que la fuente explica sobre la migración de lo que dice
 % sobre la adopción inicial de EDA. El servicio anterior ya usaba Kafka.
-[Redacta aquí la motivación y el contexto del sistema anterior.]
+El servicio original reunía las funciones de lectura y escritura. Grab trasladó el procesamiento de los flujos a un servicio nuevo para poder escalar ambas funciones de forma independiente, ya que tenían requisitos de capacidad distintos \cite{grab-migracion}.
 
 \section*{Beneficios obtenidos}
 % Distingue las cifras de escala de los resultados de la migración.
+% Revisa «Results and learnings»: ¿qué ocurrió con las pérdidas,
+% duplicados e interrupciones? ¿Cuánto demoró el cambio completo?
 [Redacta aquí los resultados respaldados por la fuente.]
 
 \section*{Desafíos y soluciones}
 % Explica con tus palabras cómo Grab gestionó la pérdida y duplicación
 % de eventos durante la transición y cómo comprobó el resultado.
+% Revisa la figura 1, los destinos temporales y el cambio por horario.
+% ¿Qué podría pasar si hubiera que revertir el cambio o si los servicios
+% se desincronizaran? Contrasta el resultado puntual con la discusión de
+% consistencia y garantías transaccionales de \cite{zhang-transactional-stream}.
 [Redacta aquí el desafío y la solución.]
 
 \section*{Aplicación al PFC}
 % Indica qué adoptarías y qué descartarías. Justifica ambas decisiones
 % con las necesidades y la escala reales de tu proyecto.
+% PFC del equipo: sistema de gestión de reservas de laboratorio.
+% Flujo confirmado: el sistema envía un aviso al confirmar una reserva.
+% Propuesta: al cambiar el mecanismo de avisos, validar el nuevo con un
+% destino de prueba antes de habilitar los envíos a usuarios reales.
+% ¿Cómo comprobarías que una reserva genera un solo aviso ante un reintento?
+% Justifica si adoptarías el cambio por horario de Grab según cuántos
+% flujos de avisos tenga el PFC y la complejidad de coordinarlos.
 [Redacta aquí tu aplicación al proyecto.]
 
 \clearpage
@@ -70,8 +87,6 @@
 [Completa tu declaración de uso de IA.]
 
 \clearpage
-% Elimina \nocite una vez que cites la fuente en el análisis.
-\nocite{grab-migracion}
 \printbibliography[title={Referencias}]
 
 \end{document}
