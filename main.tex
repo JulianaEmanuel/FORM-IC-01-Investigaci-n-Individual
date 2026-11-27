@@ -44,7 +44,7 @@ El servicio original reunía las funciones de lectura y escritura. Grab traslad�
 % Distingue las cifras de escala de los resultados de la migración.
 % Revisa «Results and learnings»: ¿qué ocurrió con las pérdidas,
 % duplicados e interrupciones? ¿Cuánto demoró el cambio completo?
-[Redacta aquí los resultados respaldados por la fuente.]
+Grab migró los flujos uno por uno en unas tres semanas. La empresa reportó que durante el cambio no hubo pérdidas ni duplicación de datos, interrupciones del servicio ni problemas en producción \cite{grab-migracion}.
 
 \section*{Desafíos y soluciones}
 % Explica con tus palabras cómo Grab gestionó la pérdida y duplicación
@@ -53,7 +53,7 @@ El servicio original reunía las funciones de lectura y escritura. Grab traslad�
 % ¿Qué podría pasar si hubiera que revertir el cambio o si los servicios
 % se desincronizaran? Contrasta el resultado puntual con la discusión de
 % consistencia y garantías transaccionales de \cite{zhang-transactional-stream}.
-[Redacta aquí el desafío y la solución.]
+Durante la validación, ambos servicios consumían los mismos flujos. El servicio anterior seguía escribiendo en los destinos reales y el nuevo usaba destinos de prueba. Grab programó una hora de cambio para cada flujo. Al llegar esa hora, el servicio anterior dejaba de escribir y el nuevo asumía la escritura en los destinos reales. Grab advirtió que revertir uno de los servicios podía dejar datos inconsistentes \cite{grab-migracion}.
 
 \section*{Aplicación al PFC}
 % Indica qué adoptarías y qué descartarías. Justifica ambas decisiones
@@ -65,7 +65,7 @@ El servicio original reunía las funciones de lectura y escritura. Grab traslad�
 % ¿Cómo comprobarías que una reserva genera un solo aviso ante un reintento?
 % Justifica si adoptarías el cambio por horario de Grab según cuántos
 % flujos de avisos tenga el PFC y la complejidad de coordinarlos.
-[Redacta aquí tu aplicación al proyecto.]
+Si cambiara el mecanismo de avisos del sistema de reservas de laboratorio, probaría el texto y el formato del aviso con pruebas unitarias. Luego confirmaría una reserva ficticia en un entorno de prueba y reintentaría el envío para comprobar que llegue un solo aviso al destinatario de prueba. Esto adapta la validación con destinos temporales de Grab. Para el flujo de avisos de confirmación dejaría fuera el cambio programado por flujo, porque la prueba puede hacerse de forma aislada y no requiere coordinar varios cambios simultáneos \cite{grab-migracion}.
 
 \clearpage
 \section*{Evidencias de autoría}
