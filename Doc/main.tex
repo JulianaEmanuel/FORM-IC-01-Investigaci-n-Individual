@@ -3,6 +3,7 @@
 \usepackage[spanish]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \usepackage[hidelinks]{hyperref}
 \addbibresource{referencias.bib}
@@ -10,19 +11,40 @@
 \begin{document}
 
 \begin{titlepage}
-  \centering
-  {\Large [Universidad]\par}
-  [Facultad] \par
-  [Carrera] \par
-  \vfill
-  {\Large Aplicaciones Distribuidas (ISR-701)\par}
-  {\large FORM-IC-01 — Investigación individual\par}
-  \medskip
-  {\LARGE Arquitectura orientada a eventos en Grab con Kafka\par}
-  \vfill
-  [Nombre completo]\par
-  [Paralelo]\par
-  [Fecha]\par
+\vspace*{\fill}
+\begin{center}
+{\LARGE\bfseries Universidad Técnica Estatal de Quevedo\par}
+\vspace{0.45cm}
+Facultad de Ciencias de la Computación\par
+Carrera de Ingeniería de Software\par
+
+\vspace{0.85cm}
+Aplicaciones Distribuidas (ISR-701)\par
+Séptimo semestre, paralelo A\par
+
+\vspace{1.05cm}
+{\LARGE\bfseries FORM-IC-01\par}
+\vspace{0.45cm}
+{\large Investigación individual\par}
+\vspace{0.25cm}
+Arquitecturas distribuidas en la industria\par
+\vspace{0.25cm}
+Arquitectura orientada a eventos en Grab con Kafka\par
+
+\vspace{0.9cm}
+\textbf{Estudiante}\par
+\vspace{0.35cm}
+Emanuel Pino Juliana Romina\par
+
+\vspace{0.9cm}
+27 de noviembre de 2026\par
+
+\vspace{0.9cm}
+\textbf{Repositorio de la actividad}\par
+\vspace{0.4cm}
+{\small\mbox{\url{https://github.com/JulianaEmanuel/FORM-IC-01-Investigaci-n-Individual}}\par}
+\end{center}
+\vspace*{\fill}
 \end{titlepage}
 
 \section*{Descripción del caso}
@@ -32,7 +54,7 @@
 % lecturas por segundo en promedio. ¿En qué consistía la salida?
 % Para contextualizar el procesamiento continuo, revisa la sección 2.1 de
 % \cite{fragkoulis-stream-processing}.
-El servicio de Grab recibía datos de Kafka y escribía los resultados en flujos de salida y en varias tablas de DynamoDB. Manejaba 16 flujos de origen con un promedio de 20\,000 lecturas por segundo \cite{grab-migracion}.
+El servicio de Grab recibía datos de Kafka y escribía los resultados en flujos de salida y en varias tablas de DynamoDB. Manejaba 16 flujos de origen con un promedio de 20\,000 lecturas por segundo \cite{grab-migracion}. Este es un caso de procesamiento continuo: el servicio recibe datos conforme llegan y va produciendo resultados \cite{fragkoulis-stream-processing}.
 
 \section*{Motivación y arquitectura anterior}
 % Explica qué hacía el servicio anterior y por qué Grab lo sustituyó.
@@ -53,7 +75,7 @@ Grab migró los flujos uno por uno en unas tres semanas. La empresa reportó que
 % ¿Qué podría pasar si hubiera que revertir el cambio o si los servicios
 % se desincronizaran? Contrasta el resultado puntual con la discusión de
 % consistencia y garantías transaccionales de \cite{zhang-transactional-stream}.
-Durante la validación, ambos servicios consumían los mismos flujos. El servicio anterior seguía escribiendo en los destinos reales y el nuevo usaba destinos de prueba. Grab programó una hora de cambio para cada flujo. Al llegar esa hora, el servicio anterior dejaba de escribir y el nuevo asumía la escritura en los destinos reales. Grab advirtió que revertir uno de los servicios podía dejar datos inconsistentes \cite{grab-migracion}.
+Durante la validación, ambos servicios consumían los mismos flujos. El servicio anterior seguía escribiendo en los destinos reales y el nuevo usaba destinos de prueba. Grab programó una hora de cambio para cada flujo. Al llegar esa hora, el servicio anterior dejaba de escribir y el nuevo asumía la escritura en los destinos reales. Grab advirtió que revertir uno de los servicios podía dejar datos inconsistentes \cite{grab-migracion}. La consistencia al actualizar las salidas es un problema que también se estudia en el procesamiento transaccional de flujos \cite{zhang-transactional-stream}.
 
 \section*{Aplicación al PFC}
 % Indica qué adoptarías y qué descartarías. Justifica ambas decisiones
@@ -71,20 +93,32 @@ Si cambiara el mecanismo de avisos del sistema de reservas de laboratorio, proba
 \section*{Evidencias de autoría}
 
 \subsection*{Captura anotada de la fuente principal}
-\IfFileExists{evidencias/fuente-grab.png}{%
+\IfFileExists{../evidencias/fuente-grab.png}{%
   \begin{center}
-    \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{evidencias/fuente-grab.png}
+    \setlength{\unitlength}{0.00094\linewidth}%
+    \begin{picture}(1000,537)
+      \put(0,0){\includegraphics[width=0.94\linewidth]{../evidencias/fuente-grab.png}}
+      \color{yellow}\linethickness{0.8pt}
+      \put(192,436){\line(1,0){413}}
+      \put(192,418){\line(1,0){413}}
+      \put(192,400){\line(1,0){372}}
+    \end{picture}\par
+    {\small Captura del artículo de Grab sobre los destinos temporales.}
   \end{center}
 }{[Inserta tu captura con los fragmentos anotados o subrayados.]}
 
 \subsection*{Ejemplo de primera mano}
 % Describe un sistema que conozcas y qué comportamiento observaste.
-[Escribe aquí tu ejemplo personal.]
+Al abrir el pull request 216 en AcadTrace, revisé la pestaña \textit{Actions} y vi que se iniciaron automáticamente dos flujos: el pipeline de CI/CD y la evidencia de carga. Ambos terminaron con un check verde. En este caso, la apertura del pull request fue el evento que activó los flujos.
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.20\textheight,keepaspectratio]{../evidencias/github-actions-acadtrace.png}\par
+  {\small GitHub Actions en AcadTrace. Ejecuciones activadas al abrir el pull request 216.}
+\end{center}
 
 \subsection*{Declaración de uso de inteligencia artificial}
 % Registra herramienta, versión, finalidad y cómo verificaste la ayuda
 % recibida, incluida la búsqueda del caso y la preparación de la estructura.
-[Completa tu declaración de uso de IA.]
+Usé OpenAI Codex (modelo GPT-6) como apoyo para estructurar el informe, revisar y organizar mis respuestas, y comprobar que las cifras y referencias coincidieran con las fuentes originales.
 
 \clearpage
 \printbibliography[title={Referencias}]
